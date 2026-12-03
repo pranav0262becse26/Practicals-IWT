@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CSS Pseudo-Classes &amp; Pseudo-Elements Demo</title>
+<style>
+:root {
+--primary: #4f46e5;
+--primary-dark: #3730a3;
+--accent: #ec4899;
+--bg: #f8fafc;
+--card: #ffffff;
+--text: #0f172a;
+--muted: #64748b;
+}
+
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+
+body {
+font-family: system-ui, -apple-system, sans-serif;
+background-color: var(--bg);
+color: var(--text);
+line-height: 1.6;
+padding: 2rem 1rem;
+}
+
+main {
+max-width: 760px;
+margin: 0 auto;
+}
+
+/* 1. Decorative ::before & ::after accent bar on the main heading */
+h1 {
+position: relative;
+display: inline-block;
+font-size: 2rem;
+margin-bottom: 1.5rem;
+}
+
+h1::before {
+content: "✦ ";
+color: var(--accent);
+}
+
+h1::after {
+content: "";
+display: block;
+width: 60%;
+height: 4px;
+margin-top: 6px;
+border-radius: 2px;
+background: linear-gradient(90deg, var(--primary), var(--accent));
+}
+
+.card {
+background: var(--card);
+border-radius: 12px;
+padding: 1.5rem;
+margin-bottom: 1.5rem;
+box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+
+h2 {
+font-size: 1.2rem;
+margin-bottom: 0.75rem;
+}
+
+/* 2. Dynamic Tooltip using data-tooltip + ::after + :hover */
+.tooltip-link {
+position: relative;
+color: var(--primary);
+font-weight: 600;
+text-decoration: none;
+border-bottom: 2px dashed var(--primary);
+}
+
+.tooltip-link::after {
+content: attr(data-tooltip);
+position: absolute;
+bottom: 130%;
+left: 50%;
+transform: translateX(-50%) translateY(6px);
+background: var(--text);
+color: #fff;
+font-size: 0.78rem;
+font-weight: 400;
+white-space: nowrap;
+padding: 0.35rem 0.65rem;
+border-radius: 6px;
+opacity: 0;
+pointer-events: none;
+transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.tooltip-link:hover::after,
+.tooltip-link:focus-visible::after {
+opacity: 1;
+transform: translateX(-50%) translateY(0);
+}
+
+/* 3. Interactive CTA Button with :hover, :active, :focus-visible & sliding ::after arrow */
+.btn {
+position: relative;
+display: inline-flex;
+align-items: center;
+background: var(--primary);
+color: #fff;
+border: none;
+border-radius: 8px;
+padding: 0.75rem 1.4rem;
+font-size: 1rem;
+font-weight: 600;
+cursor: pointer;
+transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.btn::after {
+content: "→";
+margin-left: 0.5rem;
+transition: transform 0.2s ease;
+}
+
+.btn:hover {
+background: var(--primary-dark);
+}
+
+.btn:hover::after {
+transform: translateX(4px);
+}
+
+.btn:active {
+transform: scale(0.97);
+}
+
+.btn:focus-visible {
+outline: 3px solid var(--accent);
+outline-offset: 3px;
+}
+
+/* 4. Custom Checklist using :checked + ::before (no extra HTML spans) */
+.task-list {
+list-style: none;
+}
+
+.task-list li {
+padding: 0.5rem 0.75rem;
+border-radius: 6px;
+transition: background 0.15s ease;
+}
+
+/* Structural pseudo-class: zebra-striping even items */
+.task-list li:nth-child(even) {
+background: #f1f5f9;
+}
+
+.task-list label {
+display: flex;
+align-items: center;
+cursor: pointer;
+user-select: none;
+}
+
+/* Visually hide native checkbox while keeping keyboard accessibility */
+.task-list input[type="checkbox"] {
+position: absolute;
+opacity: 0;
+}
+
+.task-list input[type="checkbox"] + span::before {
+content: "";
+display: inline-block;
+width: 18px;
+height: 18px;
+margin-right: 0.65rem;
+border: 2px solid var(--primary);
+border-radius: 4px;
+vertical-align: middle;
+text-align: center;
+line-height: 15px;
+font-size: 0.8rem;
+color: #fff;
+transition: background 0.15s ease;
+}
+
+.task-list input[type="checkbox"]:checked + span::before {
+content: "✓";
+background: var(--primary);
+}
+
+.task-list input[type="checkbox"]:checked + span {
+text-decoration: line-through;
+color: var(--muted);
+}
+
+.task-list input[type="checkbox"]:focus-visible + span::before {
+outline: 2px solid var(--accent);
+outline-offset: 2px;
+}
+
+/* 5. Blockquote with typographic ::before & ::after quotation marks */
+blockquote {
+position: relative;
+padding: 1rem 1.5rem;
+background: #eef2ff;
+border-left: 4px solid var(--primary);
+border-radius: 0 8px 8px 0;
+font-style: italic;
+}
+
+blockquote::before {
+content: open-quote;
+font-size: 2rem;
+line-height: 0;
+vertical-align: -0.35em;
+color: var(--primary);
+margin-right: 0.25rem;
+}
+
+blockquote::after {
+content: close-quote;
+font-size: 2rem;
+line-height: 0;
+vertical-align: -0.35em;
+color: var(--primary);
+margin-left: 0.25rem;
+}
+</style>
+</head>
+<body>
+<main>
+<h1>CSS Pseudo-Selectors Showcase</h1>
+
+<section class="card">
+<h2>1. Functional Tooltip &amp; Interactive Button</h2>
+<p style="margin-bottom: 1rem;">
+Hover or tab onto this
+<a href="#demo" class="tooltip-link" data-tooltip="Generated via attr(data-tooltip)!">
+pure-CSS tooltip link
+</a>
+to read its attribute value without JavaScript.
+</p>
+<button class="btn" type="button">Explore Features</button>
+</section>
+
+<section class="card">
+<h2>2. Pure-CSS Custom Checklist</h2>
+<ul class="task-list">
+<li>
+<label>
+<input type="checkbox" checked />
+<span>Insert decorative accents with <code>::before</code> and <code>::after</code></span>
+</label>
+</li>
+<li>
+<label>
+<input type="checkbox" />
+<span>Combine <code>:hover</code> with <code>::after</code> for animated arrows</span>
+</label>
+</li>
+<li>
+<label>
+<input type="checkbox" />
+<span>Style custom checkboxes with <code>:checked</code> and <code>:focus-visible</code></span>
+</label>
+</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>3. Typographic Blockquote</h2>
+<blockquote>
+Pseudo-elements act like virtual first and last children inside an element, keeping your HTML clean and semantic.
+</blockquote>
+</section>
+</main>
+</body>
+</html>
+

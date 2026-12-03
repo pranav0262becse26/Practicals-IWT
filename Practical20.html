@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Essential Viewport Meta Tag for Mobile Responsiveness -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechFest 2026 | Annual College Symposium</title>
+
+  <!-- Preload Hero Image for Faster Largest Contentful Paint (LCP) -->
+  <link rel="preload" as="image" href="images/hero-800.webp" imagesrcset="images/hero-400.webp 400w, images/hero-800.webp 800w, images/hero-1600.webp 1600w" imagesizes="100vw">
+
+  <!-- Inlined Critical Above-the-Fold CSS (Eliminates Render-Blocking Requests) -->
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; color: #1a1a1a; overflow-x: hidden; }
+    
+    /* Cross-Browser Hero Section (100dvh fixes mobile address bar clipping) */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+      background: #0f172a;
+      color: #ffffff;
+    }
+
+    /* Glassmorphism Card with Safari Vendor Prefix */
+    .hero-card {
+      background: rgba(255, 255, 255, 0.1);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      padding: 2rem;
+      border-radius: 12px;
+      max-width: 700px;
+      width: 100%;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 1.2rem;
+      padding: 0.75rem 1.5rem;
+      background: #3b82f6;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    /* Responsive Grid & Media Rules */
+    .container { max-width: 1100px; margin: 0 auto; padding: 3rem 1.5rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+    img, video { max-width: 100%; height: auto; display: block; border-radius: 8px; }
+    
+    /* Responsive Table Wrapper to Prevent Horizontal Scroll */
+    .table-wrapper { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 500px; }
+    th, td { padding: 0.75rem; border-bottom: 1px solid #e2e8f0; text-align: left; }
+  </style>
+
+  <!-- Asynchronously Loaded Non-Critical Minified CSS -->
+  <link rel="preload" href="css/styles.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="css/styles.min.css"></noscript>
+</head>
+<body>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="hero-card">
+      <h1>TechFest 2026</h1>
+      <p>Annual National Level Technical & Cultural Symposium</p>
+      <a href="#register" class="btn">Register Now</a>
+    </div>
+  </header>
+
+  <!-- Responsive Image Optimization Section -->
+  <section class="container">
+    <h2>Keynote Speakers</h2>
+    <div class="grid">
+      <article>
+        <!-- Modern WebP format, responsive srcset, explicit dimensions (prevents CLS), and lazy loading -->
+        <img src="images/speaker1-400.webp"
+             srcset="images/speaker1-200.webp 200w, images/speaker1-400.webp 400w"
+             sizes="(max-width: 600px) 200px, 400px"
+             alt="Dr. A. Sharma - AI Keynote Speaker"
+             width="400" height="400"
+             loading="lazy">
+        <h3>Dr. A. Sharma</h3>
+        <p>Topic: Future of Edge AI</p>
+      </article>
+
+      <article>
+        <img src="images/speaker2-400.webp"
+             srcset="images/speaker2-200.webp 200w, images/speaker2-400.webp 400w"
+             sizes="(max-width: 600px) 200px, 400px"
+             alt="Prof. R. Verma - Cybersecurity Speaker"
+             width="400" height="400"
+             loading="lazy">
+        <h3>Prof. R. Verma</h3>
+        <p>Topic: Zero-Trust Architecture</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Optimized Media Section -->
+  <section class="container">
+    <h2>Event Aftermovie</h2>
+    <!-- preload="none" & poster prevent heavy 15MB download until user clicks play -->
+    <video controls preload="none" poster="images/video-poster.webp" width="1280" height="720">
+      <source src="media/aftermovie.webm" type="video/webm">
+      <source src="media/aftermovie.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+  </section>
+
+  <!-- Responsive Schedule Table -->
+  <section class="container">
+    <h2>Event Schedule</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr><th>Time</th><th>Event</th><th>Venue</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>10:00 AM</td><td>Inauguration Ceremony</td><td>Main Auditorium</td></tr>
+          <tr><td>11:30 AM</td><td>24-Hour Hackathon Kickoff</td><td>CS Lab Block</td></tr>
+          <tr><td>03:00 PM</td><td>Robotics RoboWars</td><td>Open Arena</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</body>
+</html>

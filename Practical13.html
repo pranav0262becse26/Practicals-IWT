@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bistro Menu</title>
+<link rel="stylesheet" href="style.css" />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: system-ui, -apple-system, sans-serif;
+line-height: 1.5;
+color: #1f2937;
+background-color: #f9fafb;
+}
+.site-header {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 0.75rem;
+padding: 2rem 1.25rem;
+background-color: #ffffff;
+border-bottom: 1px solid #e5e7eb;
+text-align: center;
+}
+.category-nav {
+display: flex;
+flex-wrap: wrap;
+justify-content: center;
+gap: 0.75rem;
+margin-top: 0.5rem;
+}
+
+.category-nav a {
+text-decoration: none;
+color: #111827;
+background-color: #f3f4f6;
+padding: 0.45rem 1rem;
+border-radius: 999px;
+font-weight: 500;
+}
+
+/* Main Layout */
+.menu-container {
+max-width: 1120px;
+margin: 0 auto;
+padding: 2rem 1.25rem;
+display: flex;
+flex-direction: column;
+gap: 2.5rem;
+}
+
+.menu-section h2 {
+margin-bottom: 1rem;
+font-size: 1.5rem;
+}
+
+.menu-grid {
+display: flex;
+flex-wrap: wrap;
+gap: 1.25rem;
+}
+.menu-card {
+flex: 1 1 320px;
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+gap: 1rem;
+padding: 1.25rem;
+background-color: #ffffff;
+border: 1px solid #e5e7eb;
+border-radius: 0.75rem;
+}
+.card-body {
+display: flex;
+flex-direction: column;
+gap: 0.5rem;
+}
+.item-top {
+display: flex;
+justify-content: space-between;
+align-items: baseline;
+gap: 1rem;
+}
+.price {
+font-weight: 700;
+color: #0f766e;
+flex-shrink: 0;
+}
+.description {
+color: #4b5563;
+font-size: 0.95rem;
+}
+.tag {
+align-self: flex-start;
+font-size: 0.75rem;
+font-weight: 600;
+padding: 0.25rem 0.6rem;
+border-radius: 0.375rem;
+background-color: #ecfdf5;
+color: #065f46;
+}
+@media (max-width: 480px) {
+.menu-card {
+flex: 1 1 100%;
+}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+<h1>Harvest &amp; Hearth</h1>
+<p>Seasonal plates made fresh daily</p>
+<nav class="category-nav" aria-label="Menu categories">
+<a href="#mains">Mains</a>
+<a href="#sides">Sides</a>
+<a href="#drinks">Drinks</a>
+</nav>
+</header>
+
+<main class="menu-container">
+<section id="mains" class="menu-section">
+<h2>Mains</h2>
+<div class="menu-grid">
+<article class="menu-card">
+<div class="card-body">
+<div class="item-top">
+<h3>Charred Lemon Chicken</h3>
+<span class="price">$18</span>
+</div>
+<p class="description">Herb-marinated half chicken with blistered tomatoes and garlic jus.</p>
+</div>
+<span class="tag">Chef's Pick</span>
+</article>
+
+<article class="menu-card">
+<div class="card-body">
+<div class="item-top">
+<h3>Wild Mushroom Risotto</h3>
+<span class="price">$16</span>
+</div>
+<p class="description">Creamy Arborio rice, roasted cremini mushrooms, aged parmesan, and thyme.</p>
+</div>
+<span class="tag">Vegetarian</span>
+</article>
+
+<article class="menu-card">
+<div class="card-body">
+<div class="item-top">
+<h3>Pan-Seared Salmon</h3>
+<span class="price">$22</span>
+</div>
+<p class="description">Crispy-skin fillet served with wilted greens and dill caper butter.</p>
+</div>
+<span class="tag">Gluten-Free</span>
+</article>
+</div>
+</section>
+
+<section id="sides" class="menu-section">
+<h2>Sides</h2>
+<div class="menu-grid">
+<article class="menu-card">
+<div class="card-body">
+<div class="item-top">
+<h3>Crispy Herb Potatoes</h3>
+<span class="price">$7</span>
+</div>
+<p class="description">Twice-cooked baby potatoes tossed with rosemary and sea salt.</p>
+</div>
+<span class="tag">Vegan</span>
+</article>
+
+<article class="menu-card">
+<div class="card-body">
+<div class="item-top">
+<h3>Charred Broccolini</h3>
+<span class="price">$8</span>
+</div>
+<p class="description">Finished with chili flakes, toasted almonds, and lemon zest.</p>
+</div>
+<span class="tag">Vegan</span>
+</article>
+</div>
+</section>
+</main>
+</body>
+</html>

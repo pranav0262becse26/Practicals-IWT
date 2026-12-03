@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Service Card Layout</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #f3f4f6;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    /* Card Container */
+    .card {
+      width: 310px;
+      height: 390px;
+      margin: 16px auto;
+      padding: 16px;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      background-color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Blue Banner */
+    .card-banner {
+      width: 100%;
+      height: 155px;
+      margin-bottom: 18px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #1976d2, #0d47a1);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 500;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* Card Content */
+    .card-title {
+      margin-bottom: 8px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .card-desc {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #4b5563;
+    }
+
+    /* Card Footer */
+    .card-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-price {
+      font-size: 18px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .card-btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      background-color: #1565c0;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .card-btn:hover {
+      background-color: #0d47a1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="card-banner">
+      Cloud Hosting Pro
+    </div>
+
+    <h3 class="card-title">Managed Web Hosting</h3>
+    <p class="card-desc">
+      High-speed SSD servers with daily backups, free SSL certificates, and 24/7 priority support.
+    </p>
+
+    <div class="card-footer">
+      <span class="card-price">$29/mo</span>
+      <button class="card-btn">Select Plan</button>
+    </div>
+  </div>
+
+</body>
+</html>

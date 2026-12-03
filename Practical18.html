@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduPortal - Student Dashboard</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f3f5f8;
+      color: #1e293b;
+    }
+
+    /* Top Navigation Bar */
+    .navbar {
+      background-color: #114388;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 32px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a.active {
+      color: white;
+      font-weight: 600;
+      border-bottom: 2px solid white;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .search-box {
+      background-color: white;
+      border-radius: 4px;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .search-box input {
+      border: none;
+      outline: none;
+      font-size: 0.85rem;
+      width: 160px;
+    }
+
+    .student-id {
+      font-size: 0.85rem;
+      color: #e2e8f0;
+    }
+
+    .logout-btn {
+      background-color: #1d55a2;
+      color: white;
+      border: 1px solid #3b71be;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1180px;
+      margin: 28px auto;
+      padding: 0 20px;
+    }
+
+    /* Welcome Banner */
+    .welcome-card {
+      background-color: white;
+      border-left: 5px solid #114388;
+      border-radius: 8px;
+      padding: 24px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .welcome-text h1 {
+      font-size: 1.5rem;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .welcome-text p {
+      font-size: 0.9rem;
+      color: #64748b;
+    }
+
+    .welcome-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-outline {
+      background-color: white;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* KPI Stats Row */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+
+    .stat-card {
+      background-color: white;
+      border-radius: 8px;
+      padding: 20px 24px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .stat-value {
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: #114388;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .stat-value.dark {
+      color: #0f172a;
+    }
+
+    .stat-value.amber {
+      color: #d97706;
+    }
+
+    .stat-delta {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #16a34a;
+    }
+
+    .stat-sub {
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: #64748b;
+    }
+
+    /* Bottom Two-Column Layout */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 16px;
+    }
+
+    /* Enrolled Courses Grid */
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .course-card {
+      background-color: white;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .course-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .course-prof {
+      font-size: 0.82rem;
+      color: #64748b;
+      margin-bottom: 16px;
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 6px;
+      background-color: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .progress-text {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .course-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      background-color: #114388;
+      color: white;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 5px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn-primary.green {
+      background-color: #15803d;
+    }
+
+    .btn-secondary {
+      background-color: white;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      padding: 7px 14px;
+      border-radius: 5px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* Quick Student Request Form */
+    .request-card {
+      background-color: white;
+      border-radius: 8px;
+      padding: 22px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      color: #334155;
+      background-color: white;
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 85px;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      font-size: 0.85rem;
+      color: #334155;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background-color: #114388;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="nav-left">
+      <div class="brand">🎓 EduPortal</div>
+      <nav class="nav-links">
+        <a href="#" class="active">Dashboard</a>
+        <a href="#">My Courses</a>
+        <a href="#">Advising &amp; Requests</a>
+      </nav>
+    </div>
+    <div class="nav-right">
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" placeholder="Responsive Search">
+      </div>
+      <span class="student-id">ID: 2010990762</span>
+      <button class="logout-btn">Logout</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- Welcome Banner -->
+    <section class="welcome-card">
+      <div class="welcome-text">
+        <h1>Welcome back, Pranav!</h1>
+        <p>B.Tech Computer Science &bull; Semester 1 (Fall 2026)</p>
+      </div>
+      <div class="welcome-actions">
+        <button class="btn-outline">Class Schedule</button>
+        <button class="btn-outline">Transcript</button>
+      </div>
+    </section>
+
+    <!-- Stats Row -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Current CGPA:</div>
+        <div class="stat-value">8.92 <span class="stat-delta">+0.15</span></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Attendance:</div>
+        <div class="stat-value dark">92%</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Active Credits:</div>
+        <div class="stat-value dark">21 <span class="stat-sub">/ 24</span></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Pending Tasks:</div>
+        <div class="stat-value amber">3</div>
+      </div>
+    </section>
+
+    <!-- Courses & Quick Request Section -->
+    <div class="main-grid">
+
+      <!-- Enrolled Courses -->
+      <section>
+        <h2 class="section-title">Enrolled Courses</h2>
+        <div class="courses-grid">
+
+          <!-- Course 1 -->
+          <div class="course-card">
+            <div>
+              <div class="course-title">CS-301 Data Structures &amp; Algorithms</div>
+              <div class="course-prof">Professor R. Verma</div>
+              <div class="progress-row">
+                <div class="progress-bar">
+                  <div class="progress-fill" style="width: 78%; background-color: #114388;"></div>
+                </div>
+                <span class="progress-text">78%</span>
+              </div>
+            </div>
+            <div class="course-actions">
+              <button class="btn-primary">Enter Class</button>
+              <button class="btn-secondary">Syllabus</button>
+            </div>
+          </div>
+
+          <!-- Course 2 -->
+          <div class="course-card">
+            <div>
+              <div class="course-title">CS-304 Database Management Systems</div>
+              <div class="course-prof">Professor Dr. S. Nair</div>
+              <div class="progress-row">

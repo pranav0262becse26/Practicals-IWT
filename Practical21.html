@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Optimized single-file static website deployed on GitHub Pages.">
+    <title>IWT Practical | GitHub Pages Deployment</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background-color: #f4f6f8;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            text-align: center;
+        }
+        header {
+            background: #24292e;
+            color: #ffffff;
+            padding: 2rem 1rem;
+        }
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+        .card {
+            background: #ffffff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            max-width: 480px;
+        }
+        button {
+            margin-top: 1rem;
+            padding: 0.6rem 1.2rem;
+            background: #0366d6;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        button:hover {
+            background: #024ea4;
+        }
+        #statusMsg {
+            margin-top: 1rem;
+            font-weight: bold;
+            color: #28a745;
+        }
+        footer {
+            padding: 1rem;
+            background: #e1e4e8;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Welcome to My Static Website</h1>
+        <p>IWT Practical – Deployed via GitHub Pages</p>
+    </header>
+
+    <main>
+        <section class="card">
+            <h2>Deployment Verification</h2>
+            <p>This optimized single-file static webpage is hosted live on GitHub Pages.</p>
+            <button id="verifyBtn">Test Live Status</button>
+            <p id="statusMsg"></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Introduction to Web Technologies Lab</p>
+    </footer>
+
+    <script>
+        document.getElementById("verifyBtn").addEventListener("click", function () {
+            document.getElementById("statusMsg").textContent = "Success! Website is live and functioning properly.";
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Daily Pulse — News Portal</title>
+<style>
+:root {
+--bg: #f6f7f9;
+--surface: #ffffff;
+--text: #14171a;
+--muted: #536471;
+--accent: #c81e1e;
+--border: #e2e6ec;
+}
+
+* {
+box-sizing: border-box;
+}
+
+body {
+margin: 0;
+font-family: system-ui, -apple-system, sans-serif;
+font-size: 1rem;
+line-height: 1.5;
+color: var(--text);
+background-color: var(--bg);
+}
+
+.site-header {
+background-color: var(--surface);
+border-bottom: 1px solid var(--border);
+padding: 1rem 4vw;
+}
+
+.brand {
+margin: 0 0 0.75rem;
+font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+font-weight: 800;
+color: var(--accent);
+}
+
+.nav-list {
+display: flex;
+flex-wrap: wrap;
+gap: 0.75rem 1.25rem;
+list-style: none;
+margin: 0;
+padding: 0;
+}
+
+.nav-list a {
+text-decoration: none;
+color: var(--text);
+font-size: 0.95rem;
+font-weight: 600;
+}
+
+.hero {
+background-color: var(--text);
+color: #ffffff;
+padding: 6vh 4vw;
+margin-bottom: 1.5rem;
+}
+
+.hero-tag {
+display: inline-block;
+background-color: var(--accent);
+font-size: 0.75rem;
+font-weight: 700;
+text-transform: uppercase;
+padding: 0.25rem 0.6rem;
+border-radius: 0.25rem;
+margin-bottom: 0.75rem;
+}
+
+.hero h2 {
+margin: 0 0 0.5rem;
+font-size: clamp(1.35rem, 4vw, 2.4rem);
+line-height: 1.2;
+}
+
+.hero p {
+margin: 0;
+max-width: 65ch;
+font-size: 1rem;
+color: #d1d5db;
+}
+
+.container {
+width: 92%;
+max-width: 80rem;
+margin: 0 auto 3rem;
+display: grid;
+grid-template-columns: 1fr;
+gap: 1.5rem;
+}
+
+.news-grid {
+display: grid;
+grid-template-columns: 1fr;
+gap: 1.25rem;
+}
+
+.card {
+background-color: var(--surface);
+border: 1px solid var(--border);
+border-radius: 0.5rem;
+overflow: hidden;
+display: flex;
+flex-direction: column;
+}
+
+.card-media {
+width: 100%;
+height: 24vh;
+min-height: 10rem;
+object-fit: cover;
+background-color: #cbd5e1;
+display: block;
+}
+
+.card-body {
+padding: 1.1rem;
+}
+
+.card-category {
+font-size: 0.75rem;
+font-weight: 700;
+text-transform: uppercase;
+color: var(--accent);
+}
+
+.card-title {
+margin: 0.35rem 0 0.5rem;
+font-size: 1.15rem;
+line-height: 1.3;
+}
+
+.card-summary {
+margin: 0;
+font-size: 0.925rem;
+color: var(--muted);
+}
+
+.sidebar {
+background-color: var(--surface);
+border: 1px solid var(--border);
+border-radius: 0.5rem;
+padding: 1.25rem;
+align-self: start;
+}
+
+.sidebar h3 {
+margin: 0 0 1rem;
+font-size: 1.1rem;
+border-bottom: 2px solid var(--accent);
+padding-bottom: 0.4rem;
+}
+
+.trending-list {
+list-style: none;
+margin: 0;
+padding: 0;
+}
+
+.trending-list li {
+padding: 0.65rem 0;
+border-bottom: 1px solid var(--border);
+font-size: 0.925rem;
+}
+
+.trending-list li:last-child {
+border-bottom: none;
+}
+
+.site-footer {
+background-color: var(--surface);
+border-top: 1px solid var(--border);
+padding: 1.5rem 4vw;
+text-align: center;
+font-size: 0.875rem;
+color: var(--muted);
+}
+
+/* Tablet breakpoint (768px / 48rem) */
+@media (min-width: 48rem) {
+.site-header {
+display: flex;
+align-items: center;
+justify-content: space-between;
+}
+
+.brand {
+margin-bottom: 0;
+}
+
+.news-grid {
+grid-template-columns: repeat(2, 1fr);
+}
+}
+
+/* Desktop breakpoint (1024px / 64rem) */
+@media (min-width: 64rem) {
+.container {
+grid-template-columns: 70% 1fr;
+gap: 2rem;
+}
+
+.news-grid {
+grid-template-columns: repeat(3, 1fr);
+}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+<h1 class="brand">Daily Pulse</h1>
+<nav aria-label="Primary sections">
+<ul class="nav-list">
+<li><a href="#top-stories">Top Stories</a></li>
+<li><a href="#world">World</a></li>
+<li><a href="#tech">Tech</a></li>
+<li><a href="#business">Business</a></li>
+</ul>
+</nav>
+</header>
+
+<section class="hero" aria-label="Lead story">
+<span class="hero-tag">Breaking</span>
+<h2>Regional Transit Expansion Connects Suburban Hubs to City Center</h2>
+<p>Commuters across metro corridors gain faster rail links as the new phase opens ahead of schedule.</p>
+</section>
+
+<main class="container" id="top-stories">
+<section class="news-grid" aria-label="Latest articles">
+<article class="card">
+<div class="card-media" role="img" aria-label="Solar panels in a field"></div>
+<div class="card-body">
+<span class="card-category">Business</span>
+<h3 class="card-title">Clean Energy Grids Scale Storage Capacity</h3>
+<p class="card-summary">Utility operators report lower peak-hour costs after deploying grid-scale batteries.</p>
+</div>
+</article>
+
+<article class="card">
+<div class="card-media" role="img" aria-label="Software engineers collaborating"></div>
+<div class="card-body">
+<span class="card-category">Tech</span>
+<h3 class="card-title">Open Standards Push Cross-Device Security</h3>
+<p class="card-summary">Browser and device makers align on passkey sync and stronger phishing defenses.</p>
+</div>
+</article>
+
+<article class="card">
+<div class="card-media" role="img" aria-label="City skyline at dusk"></div>
+<div class="card-body">
+<span class="card-category">World</span>
+<h3 class="card-title">Urban Housing Reforms Streamline Permits</h3>
+<p class="card-summary">Municipalities cut approval wait times to speed up multi-family construction.</p>
+</div>
+</article>
+</section>
+
+<aside class="sidebar" aria-label="Trending news">
+<h3>Trending Now</h3>
+<ol class="trending-list">
+<li>1. Quarterly trade figures show steady export growth</li>
+<li>2. New public libraries expand weekend digital access</li>
+<li>3. Winter weather advisory issued for northern highways</li>
+<li>4. Local startups raise seed funding for health tools</li>
+</ol>
+</aside>
+</main>
+
+<footer class="site-footer">
+<p>&copy; 2026 Daily Pulse News. All rights reserved.</p>
+</footer>
+</body>
+</html>
+
